@@ -1,0 +1,291 @@
+:root {
+  --bg-primary: #213C51;
+  --bg-secondary: #f5f5f5;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --border-color: #e0e0e0;
+  --header-bg: #011627;
+  --header-text: #fdfffc;
+  --input-border: #2ec4b6;
+  --accent-primary: #f72585;
+  --accent-secondary: #fa7921;
+  --board-header: #0582ca;
+  --box-shadow: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --border-color: #444444;
+  --header-bg: #0d0f1a;
+  --box-shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .header {
+    position: relative;
+    top: -20px;
+    width: 100%;
+    min-height: 84px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    transition: background-color 0.3s ease;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 84px;
+    padding: 0 1.5em;
+  }
+  
+  .header h2 {
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .theme-toggle {
+    background: none;
+    border: none;
+    color: var(--header-text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.2) rotate(20deg);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  div.n-queen {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 450px;
+    /* border: 1px solid red; */
+  }
+  
+  .inputbox {
+    position: relative;
+    top: 1.5em;
+    bottom: 2em;
+  }
+  
+  .numberbox {
+    width: 100%;
+    font-size: 14px;
+    padding: 4px;
+    border: none;
+    border-bottom: 2px solid var(--input-border);
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .inputbox label {
+    position: absolute;
+    top: 4px;
+    left: 0px;
+    color: var(--input-border);
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.3s;
+  }
+  
+  .inputbox input:focus ~ label,
+  .inputbox input:disabled ~ label,
+  .inputbox input:valid ~ label {
+    top: -9px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  
+  .slider-container {
+    position: absolute;
+    left: 5%;
+    width: 90%;
+    /* text-align: center; */
+    margin: 0 auto;
+    top: 4em;
+    /* border: 2px solid red; */
+  }
+  
+  .slider {
+    -webkit-appearance: none;
+    width: 100%;
+    margin: 0 auto;
+    height: 7px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, var(--input-border) 60%, var(--input-border) 60%);
+    outline: none;
+    transition: background 0.3s ease;
+  }
+  
+  .slider::after {
+    content: "SLOW";
+    position: absolute;
+    top: -10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-secondary);
+  }
+  
+  .slider::before {
+    content: "FAST";
+    position: absolute;
+    top: -10px;
+    right: 0px;
+    font-size: 14px;
+    color: var(--accent-secondary);
+    font-weight: 500;
+    color: #fa7921;
+  }
+  
+  /* Google chrome */
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    top: -2px;
+    cursor: pointer;
+    background-color: var(--accent-secondary);
+    border-radius: 50%;
+    z-index: 2;
+  }
+  
+  .slider::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    height: 15px;
+    width: 15px;
+    z-index: 1;
+    color: #ffba08;
+  }
+  
+  /* Mozilla firefox */
+  .slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent-secondary);
+    cursor: pointer;
+    position: relative;
+    top: -2px;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  
+  .slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-secondary);
+  }
+  
+  #progress-bar {
+    width: 60%;
+    height: 7px;
+    background: var(--accent-secondary);
+    border-radius: 7px;
+    position: absolute;
+    top: 7px;
+  }
+  
+  .play-button {
+    position: relative;
+    top: 80px;
+    left: 35%;
+    border: none;
+    outline: none;
+    color: var(--header-text);
+    width: 80px;
+    height: 35px;
+    background-color: var(--accent-primary);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    /* z-index: 1; */
+  }
+  
+  .play-button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  
+  .queen-arrangement {
+    position: relative;
+    top: 140px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  
+  #n-queen-board {
+    position: relative;
+    display: flex;
+    width: 80%;
+    top: 150px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  #n-queen-board div {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0 10px;
+    box-shadow: 0 4px 8px 0 var(--box-shadow);
+    border-radius: 3px;
+    bottom: 10px;
+    background-color: var(--bg-secondary);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  table {
+    position: relative;
+    border-collapse: collapse;
+    margin: -10px 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    align-self: center;
+  }
+  
+  td {
+    width: 35px;
+    height: 35px;
+    text-align: center;
+  }
+  
+  h4 {
+    position: relative;
+    top: -5px;
+    padding: 8px;
+    width: 95%;
+    background-color: var(--board-header);
+    align-self: center;
+    color: var(--header-text);
+    text-align: center;
+    border-radius: 4px 4px 0 0;
+  }
